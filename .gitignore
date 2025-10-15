@@ -13,3 +13,5 @@ dist/
 build/
 coverage/
 
+Team-IQ-API.postman_collection.json
+Team-IQ-API.postman_environment.json
