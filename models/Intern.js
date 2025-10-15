@@ -39,6 +39,7 @@ const internSchema = new mongoose.Schema({
       "data-science",
       "ui-ux",
       "other",
+      null,
     ],
     default: null,
   },
