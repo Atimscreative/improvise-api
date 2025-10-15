@@ -1,0 +1,720 @@
+{
+  "info": {
+    "name": "Team IQ API",
+    "description": "Complete API collection for Team IQ - Two-tier workspace and project invitation system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "team-iq-api"
+  },
+  "item": [
+    {
+      "name": "Authentication & Registration",
+      "item": [
+        {
+          "name": "Register Intern (with invitation token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"John\",\n  \"lastname\": \"Doe\",\n  \"username\": \"johndoe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"repeatPassword\": \"password123\",\n  \"country\": \"USA\",\n  \"invitationToken\": \"INVITATION_TOKEN_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register/intern",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register", "intern"]
+            },
+            "description": "Register a new intern using workspace invitation token (Step 1 of registration - no track/stack required). Invitation token is REQUIRED."
+          },
+          "response": []
+        },
+        {
+          "name": "Register Organization",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizationName\": \"Tech Corp\",\n  \"teamSize\": 50,\n  \"email\": \"contact@techcorp.com\",\n  \"country\": \"USA\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register/organization",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register", "organization"]
+            },
+            "description": "Register a new organization"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Intern Email",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/intern/:internId/verify-email",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "intern", ":internId", "verify-email"],
+              "variable": [
+                {
+                  "key": "internId",
+                  "value": "{{internId}}"
+                }
+              ]
+            },
+            "description": "Verify intern email (Step 2 of registration)"
+          },
+          "response": []
+        },
+        {
+          "name": "Complete Intern Account Setup",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"track\": \"frontend\",\n  \"stack\": \"react\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/intern/:internId/complete-setup",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "intern", ":internId", "complete-setup"],
+              "variable": [
+                {
+                  "key": "internId",
+                  "value": "{{internId}}"
+                }
+              ]
+            },
+            "description": "Complete account setup by adding track and stack (Step 3 of registration)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Workspace Invitations",
+      "item": [
+        {
+          "name": "Create Workspace Invitation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organization\": \"{{orgId}}\",\n  \"internEmail\": \"intern@example.com\",\n  \"role\": \"Frontend Developer\",\n  \"message\": \"Join our workspace! We'd love to have you on the team.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/invitations/workspace",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", "workspace"]
+            },
+            "description": "Organization invites an intern to join their workspace by email. This is the first step - intern will use the token to register."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Invitation Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invitations/verify/:token",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", "verify", ":token"],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "INVITATION_TOKEN_HERE"
+                }
+              ]
+            },
+            "description": "Verify if an invitation token is valid before registration"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Project Invitations",
+      "item": [
+        {
+          "name": "Create Project Invitation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organization\": \"{{orgId}}\",\n  \"internEmail\": \"intern@example.com\",\n  \"projectName\": \"Mobile App Development\",\n  \"projectDescription\": \"Build a React Native mobile app for our e-commerce platform\",\n  \"role\": \"Frontend Developer\",\n  \"message\": \"We'd love to have you work on this exciting project!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/invitations/project",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", "project"]
+            },
+            "description": "Organization invites a team member to work on a specific project. Intern must already be a workspace member."
+          },
+          "response": []
+        },
+        {
+          "name": "Accept Project Invitation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/invitations/:invitationId/accept",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", ":invitationId", "accept"],
+              "variable": [
+                {
+                  "key": "invitationId",
+                  "value": "{{invitationId}}"
+                }
+              ]
+            },
+            "description": "Intern accepts a project invitation"
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Project Invitation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/invitations/:invitationId/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", ":invitationId", "reject"],
+              "variable": [
+                {
+                  "key": "invitationId",
+                  "value": "{{invitationId}}"
+                }
+              ]
+            },
+            "description": "Intern rejects a project invitation"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Invitations (General)",
+      "item": [
+        {
+          "name": "Get All Invitations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invitations",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations"]
+            },
+            "description": "Get all invitations in the system"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Invitation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invitations/:invitationId",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", ":invitationId"],
+              "variable": [
+                {
+                  "key": "invitationId",
+                  "value": "{{invitationId}}"
+                }
+              ]
+            },
+            "description": "Get a single invitation by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Invitations by Organization",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invitations/organization/:orgId",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", "organization", ":orgId"],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "{{orgId}}"
+                }
+              ]
+            },
+            "description": "Get all invitations sent by a specific organization"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Invitations for Intern",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invitations/intern/:internIdOrEmail",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", "intern", ":internIdOrEmail"],
+              "variable": [
+                {
+                  "key": "internIdOrEmail",
+                  "value": "intern@example.com"
+                }
+              ]
+            },
+            "description": "Get all invitations for an intern (by ID or email)"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Invitation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/invitations/:invitationId/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", ":invitationId", "cancel"],
+              "variable": [
+                {
+                  "key": "invitationId",
+                  "value": "{{invitationId}}"
+                }
+              ]
+            },
+            "description": "Organization cancels a pending invitation"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Invitation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invitations/:invitationId",
+              "host": ["{{baseUrl}}"],
+              "path": ["invitations", ":invitationId"],
+              "variable": [
+                {
+                  "key": "invitationId",
+                  "value": "{{invitationId}}"
+                }
+              ]
+            },
+            "description": "Delete an invitation"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Team Members (Workspace)",
+      "item": [
+        {
+          "name": "Get Organization Team",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/team-members/organization/:orgId",
+              "host": ["{{baseUrl}}"],
+              "path": ["team-members", "organization", ":orgId"],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "{{orgId}}"
+                }
+              ]
+            },
+            "description": "Get all team members (interns) of an organization"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Intern's Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/team-members/intern/:internId",
+              "host": ["{{baseUrl}}"],
+              "path": ["team-members", "intern", ":internId"],
+              "variable": [
+                {
+                  "key": "internId",
+                  "value": "{{internId}}"
+                }
+              ]
+            },
+            "description": "Get all organizations an intern is a member of"
+          },
+          "response": []
+        },
+        {
+          "name": "Check Membership",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/team-members/check/:orgId/:internId",
+              "host": ["{{baseUrl}}"],
+              "path": ["team-members", "check", ":orgId", ":internId"],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "{{orgId}}"
+                },
+                {
+                  "key": "internId",
+                  "value": "{{internId}}"
+                }
+              ]
+            },
+            "description": "Check if an intern is a member of an organization"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Team Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organization\": \"{{orgId}}\",\n  \"intern\": \"{{internId}}\",\n  \"role\": \"Frontend Developer\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/team-members",
+              "host": ["{{baseUrl}}"],
+              "path": ["team-members"]
+            },
+            "description": "Manually add an intern to organization team (usually done automatically via workspace invitation)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Team Member",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"Senior Frontend Developer\",\n  \"permissions\": [\"view_projects\", \"edit_projects\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/team-members/:teamMemberId",
+              "host": ["{{baseUrl}}"],
+              "path": ["team-members", ":teamMemberId"],
+              "variable": [
+                {
+                  "key": "teamMemberId",
+                  "value": "TEAM_MEMBER_ID_HERE"
+                }
+              ]
+            },
+            "description": "Update team member role or permissions"
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Team Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/team-members/:teamMemberId",
+              "host": ["{{baseUrl}}"],
+              "path": ["team-members", ":teamMemberId"],
+              "variable": [
+                {
+                  "key": "teamMemberId",
+                  "value": "TEAM_MEMBER_ID_HERE"
+                }
+              ]
+            },
+            "description": "Remove a team member from organization"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Interns",
+      "item": [
+        {
+          "name": "Get All Interns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interns",
+              "host": ["{{baseUrl}}"],
+              "path": ["interns"]
+            },
+            "description": "Retrieve all interns"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Intern",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interns/:internId",
+              "host": ["{{baseUrl}}"],
+              "path": ["interns", ":internId"],
+              "variable": [
+                {
+                  "key": "internId",
+                  "value": "{{internId}}"
+                }
+              ]
+            },
+            "description": "Get a single intern by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Intern",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"track\": \"fullstack\",\n  \"stack\": \"MERN\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/interns/:internId",
+              "host": ["{{baseUrl}}"],
+              "path": ["interns", ":internId"],
+              "variable": [
+                {
+                  "key": "internId",
+                  "value": "{{internId}}"
+                }
+              ]
+            },
+            "description": "Update intern information"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Intern",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interns/:internId",
+              "host": ["{{baseUrl}}"],
+              "path": ["interns", ":internId"],
+              "variable": [
+                {
+                  "key": "internId",
+                  "value": "{{internId}}"
+                }
+              ]
+            },
+            "description": "Delete an intern"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Organizations",
+      "item": [
+        {
+          "name": "Get All Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizations",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations"]
+            },
+            "description": "Retrieve all organizations"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Organization",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/:orgId",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations", ":orgId"],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "{{orgId}}"
+                }
+              ]
+            },
+            "description": "Get a single organization by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Organization",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamSize\": 100\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/organizations/:orgId",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations", ":orgId"],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "{{orgId}}"
+                }
+              ]
+            },
+            "description": "Update organization information"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Organization",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/:orgId",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations", ":orgId"],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "{{orgId}}"
+                }
+              ]
+            },
+            "description": "Delete an organization"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "internId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orgId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invitationId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
